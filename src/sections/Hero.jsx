@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import personalImage from '../assets/images/personal-image.webp';
+import personalImage from '../assets/images/personal-image.png';
 import pocketLogo from '../assets/images/pocket-logo.png';
 import '../styles/hero.css';
 

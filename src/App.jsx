@@ -7,6 +7,7 @@ import Projects from './sections/Projects';
 import Contacts from './sections/Contacts';
 import Footer from './sections/Footer';
 import Loading from './components/Loading';
+import ScrollProgress from './components/ScrollProgress';
 import { supabase } from './config/supabaseClient';
 
 const emptyData = { techs: [], experiences: [], projects: [], contacts: [] };
@@ -43,6 +44,7 @@ function App() {
 
     return (
         <div className="site-shell">
+            <ScrollProgress />
             <NavbarComponent data={data.contacts} />
             <main>
                 <Hero data={data.contacts} />
