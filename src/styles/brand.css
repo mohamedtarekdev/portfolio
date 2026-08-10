@@ -5,6 +5,37 @@
     --lime: #00a8e8;
 }
 
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #151a23 transparent;
+}
+
+::-webkit-scrollbar {
+    width: 11px;
+    background: transparent;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    min-height: 56px;
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: #151a23;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #252d3a;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
 .section-heading > span,
 .eyebrow { color: var(--brand); }
 
