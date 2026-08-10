@@ -14,8 +14,8 @@ const Hero = ({ data = [] }) => {
             <motion.div className="hero-copy" initial="hidden" animate="show" variants={{ hidden:{}, show:{ transition:{ staggerChildren:.11, delayChildren:.12 } } }}>
                 <motion.span className="availability" variants={{hidden:{opacity:0,y:16},show:{opacity:1,y:0,transition:{duration:.7,ease}}}}><i /> Open to opportunities</motion.span>
                 <motion.p className="eyebrow" variants={{hidden:{opacity:0,y:18},show:{opacity:1,y:0,transition:{duration:.7,ease}}}}>Software Engineer · Co-Founder at Pocket</motion.p>
-                <motion.h1 variants={{hidden:{opacity:0,y:36},show:{opacity:1,y:0,transition:{duration:.9,ease}}}}>I turn complex ideas into <span>digital experiences.</span></motion.h1>
-                <motion.p className="hero-lead" variants={{hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.8,ease}}}}>Software engineer and entrepreneur crafting fast, scalable products with expressive interfaces and clean engineering.</motion.p>
+                <motion.h1 variants={{hidden:{opacity:0,y:36},show:{opacity:1,y:0,transition:{duration:.9,ease}}}}>I build interfaces that turn ideas into <span>digital products.</span></motion.h1>
+                <motion.p className="hero-lead" variants={{hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.8,ease}}}}>Frontend-focused Software Engineer crafting responsive, high-performance experiences with clean, scalable code.</motion.p>
                 <motion.div className="hero-actions" variants={{hidden:{opacity:0,y:20},show:{opacity:1,y:0,transition:{duration:.7,ease}}}}><a href="#projects" className="button button-primary">View selected work <span>↘</span></a>{cv && <a href={cv} target="_blank" rel="noreferrer" className="button button-ghost">My résumé ↗</a>}</motion.div>
             </motion.div>
             <motion.div className="hero-visual" initial={{opacity:0,scale:.88,rotate:3}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.1,delay:.25,ease}}>

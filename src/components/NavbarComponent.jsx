@@ -22,7 +22,7 @@ function NavbarComponent({ data = [] }) {
 
     return <motion.header className={`site-header ${scrolled?'scrolled':''}`} initial={{opacity:0,y:-24}} animate={{opacity:1,y:0}} transition={{duration:.7,delay:.15}}>
         <div className="nav-wrap">
-            <a className="brand" href="#top" aria-label="Mohamed Tarek home"><span className="brand-mark"><img src={LogoMark} alt="" /></span><span className="brand-copy"><strong>Mohamed Tarek</strong><small>Software Engineer</small></span></a>
+            <a className="brand" href="#top" aria-label="Mohamed Tarek home"><span className="brand-mark"><img src={LogoMark} alt="" /></span><span className="brand-copy"><strong>Mohamed Tarek</strong><small>Software Engineer · Frontend-focused</small></span></a>
             <nav className={open?'nav-links open':'nav-links'}>
                 <div className="nav-menu">{links.map(([id,label])=><a key={id} href={`#${id}`} className={active===id?'active':''} onClick={()=>setOpen(false)}><i/>{label}</a>)}</div>
                 {cv&&<a className="nav-cta" href={cv} target="_blank" rel="noreferrer">Résumé <span>↗</span></a>}
