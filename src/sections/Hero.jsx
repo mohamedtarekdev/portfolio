@@ -21,7 +21,7 @@ const Hero = ({ data = [] }) => {
             <motion.div className="hero-visual" initial={{opacity:0,scale:.88,rotate:3}} animate={{opacity:1,scale:1,rotate:0}} transition={{duration:1.1,delay:.25,ease}}>
                 <motion.div className="portrait-glow" animate={{rotate:360}} transition={{duration:20,repeat:Infinity,ease:'linear'}} />
                 <div className="portrait-frame"><div className="portrait-label"><span>Currently</span><strong>Building useful things</strong></div><img src={personalImage} alt="Mohamed Tarek" /></div>
-                <motion.div className="floating-card founder-card" animate={{y:[0,-10,0]}} transition={{duration:4,repeat:Infinity,ease:'easeInOut'}}><span className="founder-logo"><img src={pocketLogo} alt="Pocket" /></span><span className="founder-copy"><small>Co-Founder at</small><strong>Pocket</strong></span><span className="founder-arrow">↗</span></motion.div>
+                <motion.a href="https://play.google.com/store/apps/details?id=com.startix.pocket" target="_blank" rel="noreferrer" aria-label="View Pocket on Google Play" className="floating-card founder-card" animate={{y:[0,-10,0]}} transition={{duration:4,repeat:Infinity,ease:'easeInOut'}}><span className="founder-logo"><img src={pocketLogo} alt="" /></span><span className="founder-copy"><small>Co-Founder at</small><strong>Pocket</strong></span><span className="founder-arrow">↗</span></motion.a>
                 <motion.div className="floating-card floating-years" animate={{y:[0,9,0]}} transition={{duration:4.8,repeat:Infinity,ease:'easeInOut'}}><strong>3+</strong><span>years of<br/>experience</span></motion.div>
             </motion.div>
         </div>
