@@ -1,63 +1,7 @@
-import React from 'react';
-import Title from '../components/Title';
-import { Col, Container, Row } from 'react-bootstrap';
-
 import '../styles/contacts.css';
-
-const Contacts = ({ data }) => {
-    const fields = ['location', 'email', 'phone'];
-    return (
-        <div id="contacts" className="contacts">
-            <Container>
-                <Row>
-                    <Col md={12}>
-                        <Title title="Stay Connected" color="#2C2F3F" />
-                    </Col>
-                </Row>
-                <Row className="contacts-info d-flex justify-content-center">
-                    <Col
-                        md={12}
-                        className="data d-flex flex-column justify-content-center align-items-center"
-                    >
-                        {fields.map((field, index) => (
-                            <Row key={field}>
-                                {field === 'email' ? (
-                                    <a
-                                        href={`mailto:${data[index + 1].value}`}
-                                        className={field}
-                                    >
-                                        {data[index + 1].value}
-                                    </a>
-                                ) : (
-                                    <span className={field}>
-                                        {data[index + 1].value}
-                                    </span>
-                                )}
-                            </Row>
-                        ))}
-                    </Col>
-                </Row>
-                <Row className="contacts-icons d-flex justify-content-center">
-                    <Col md={12} className="d-flex justify-content-center">
-                        {data.slice(4).map((item) => (
-                            <a
-                                key={item.id}
-                                href={item.link}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="icon d-flex justify-content-center align-items-center"
-                                style={{
-                                    backgroundColor: `#${item.background_color}`,
-                                }}
-                            >
-                                <img src={item.icon} alt={item.value} />
-                            </a>
-                        ))}
-                    </Col>
-                </Row>
-            </Container>
-        </div>
-    );
+const Contacts = ({ data = [] }) => {
+    const emailItem = data.find(item => item.value?.includes('@')) ?? data[2];
+    const socials = data.filter((item, index) => item.link && index !== 0);
+    return <section id="contacts" className="section contact-section"><div className="container contact-card"><p className="eyebrow">Have a project in mind?</p><h2>Let’s create something<br /><em>remarkable together.</em></h2>{emailItem?.value && <a className="email-link" href={`mailto:${emailItem.value}`}>{emailItem.value} <span>↗</span></a>}<div className="social-links">{socials.map(item => <a key={item.id} href={item.link} target="_blank" rel="noreferrer">{item.icon && <img src={item.icon} alt="" />}{item.value}</a>)}</div></div></section>;
 };
-
 export default Contacts;

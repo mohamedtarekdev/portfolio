@@ -1,5 +1,3 @@
-import React from 'react';
-
 const HexagonIcon = ({ item }) => {
     return (
         <div className="hexagon-icon-container">

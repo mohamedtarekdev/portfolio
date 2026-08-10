@@ -1,91 +1,58 @@
-import React, { useState, useEffect } from 'react';
-import SimpleBar from 'simplebar-react';
-
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.min.js';
-
-import 'simplebar-react/dist/simplebar.min.css';
-
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-
+import { useEffect, useState } from 'react';
+import NavbarComponent from './components/NavbarComponent';
 import Hero from './sections/Hero';
 import TechStack from './sections/TechStack';
 import Experience from './sections/Experience';
-import Contacts from './sections/Contacts';
-import { supabase } from './config/supabaseClient';
-import Loading from './components/Loading';
 import Projects from './sections/Projects';
-import NavbarComponent from './components/NavbarComponent';
+import Contacts from './sections/Contacts';
 import Footer from './sections/Footer';
+import Loading from './components/Loading';
+import { supabase } from './config/supabaseClient';
+
+const emptyData = { techs: [], experiences: [], projects: [], contacts: [] };
 
 function App() {
-    const [techs, setTechs] = useState([]);
-    const [experiences, setExperiences] = useState([]);
-    const [projects, setProjects] = useState([]);
-    const [contacts, setContacts] = useState([]);
-
+    const [data, setData] = useState(emptyData);
     const [loading, setLoading] = useState(true);
 
-    const fetchData = async () => {
-        const [techs, experiences, projects, contacts] = await Promise.all([
-            supabase
-                .from('technologies')
-                .select('*')
-                .order('tech_order', { ascending: true }),
-            supabase
-                .from('experiences')
-                .select('*')
-                .order('order', { ascending: true }),
-            supabase
-                .from('projects')
-                .select(
-                    `
-                        *,
-                        project_technologies (
-                            technologies (*)
-                        )
-                    `
-                )
-                .order('order', { ascending: false }),
-            supabase
-                .from('contacts')
-                .select('*')
-                .order('order', { ascending: true }),
-        ]);
-
-        setTimeout(() => {
-            setTechs(techs.data);
-            setExperiences(experiences.data);
-            setProjects(projects.data);
-            setContacts(contacts.data);
-            setLoading(false);
-            setLoading(false);
-        }, 1500);
-    };
-
     useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const [techs, experiences, projects, contacts] = await Promise.all([
+                    supabase.from('technologies').select('*').order('tech_order'),
+                    supabase.from('experiences').select('*').order('order'),
+                    supabase.from('projects').select('*, project_technologies (technologies (*))').order('order', { ascending: false }),
+                    supabase.from('contacts').select('*').order('order'),
+                ]);
+
+                setData({
+                    techs: techs.data ?? [],
+                    experiences: experiences.data ?? [],
+                    projects: projects.data ?? [],
+                    contacts: contacts.data ?? [],
+                });
+            } finally {
+                setLoading(false);
+            }
+        };
+
         fetchData();
     }, []);
 
+    if (loading) return <Loading />;
+
     return (
-        <>
-            <SimpleBar style={{ height: '100vh', color: '#00a8e8' }}>
-                {!loading ? (
-                    <>
-                        <NavbarComponent data={contacts} />
-                        <Hero data={contacts} />
-                        <TechStack data={techs} />
-                        <Experience data={experiences} />
-                        <Projects data={projects} />
-                        <Contacts data={contacts} />
-                        <Footer />
-                    </>
-                ) : (
-                    <Loading />
-                )}
-            </SimpleBar>
-        </>
+        <div className="site-shell">
+            <NavbarComponent data={data.contacts} />
+            <main>
+                <Hero data={data.contacts} />
+                <TechStack data={data.techs} />
+                <Experience data={data.experiences} />
+                <Projects data={data.projects} />
+                <Contacts data={data.contacts} />
+            </main>
+            <Footer />
+        </div>
     );
 }
 
