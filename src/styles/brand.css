@@ -1,0 +1,61 @@
+:root {
+    --brand: #00a8e8;
+    --brand-light: #65d6ff;
+    --brand-dark: #0079ad;
+    --lime: #00a8e8;
+}
+
+.section-heading > span,
+.eyebrow { color: var(--brand); }
+
+.aurora-a { background: var(--brand); }
+.aurora-b { background: var(--brand-dark); }
+.hero h1 span {
+    background: linear-gradient(100deg, #fff 5%, var(--brand-light) 50%, var(--brand));
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+.button-primary { color: #fff; background: var(--brand); border-color: var(--brand); }
+.button-primary:hover { box-shadow: 0 0 35px rgba(0, 168, 232, .42); }
+.portrait-frame { background: linear-gradient(155deg, rgba(0, 168, 232, .42), rgba(0, 104, 153, .2)); }
+.portrait-glow { background: conic-gradient(from 0deg, transparent, var(--brand), transparent, var(--brand-light), transparent); }
+.availability i,
+.code-dot { background: var(--brand-light); }
+.hero-marquee i { background: var(--brand); }
+
+.project-ambient { background: var(--brand); }
+.section-heading.light > span { color: var(--brand-light); }
+.project-card:nth-child(n)::before { background: var(--brand); }
+.project-card:nth-child(2n)::before { background: var(--brand-light); }
+.project-card:hover { border-color: rgba(0, 168, 232, .48); }
+
+.contact-card {
+    background: radial-gradient(circle at 85% 20%, rgba(0, 168, 232, .7), transparent 36%), #10131a;
+}
+.contact-card .eyebrow { color: var(--brand-light); }
+.contact-card h2 em { color: var(--brand-light); }
+.nav-cta { background: var(--brand); }
+.nav-links > a.active { color: var(--brand); }
+.skill-card:hover { border-color: rgba(0, 168, 232, .45); box-shadow: 0 18px 40px rgba(0, 168, 232, .1); }
+.skill-icon {
+    width: 64px;
+    height: 64px;
+    padding: 12px;
+    border: 1px solid color-mix(in srgb, var(--skill-color) 48%, transparent);
+    background: color-mix(in srgb, var(--skill-color) 30%, #fff);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--skill-color) 24%, transparent);
+}
+.skill-icon img {
+    width: 39px;
+    height: 39px;
+    filter: saturate(1.35) contrast(1.12);
+}
+.skill-card:hover .skill-icon {
+    background: color-mix(in srgb, var(--skill-color) 42%, #fff);
+    box-shadow: 0 14px 32px color-mix(in srgb, var(--skill-color) 38%, transparent);
+}
+.email-link:hover { color: var(--brand-light); }
+.social-links a:hover { background: var(--brand); border-color: var(--brand); }
+.brand-mark { background: transparent; box-shadow: 0 8px 24px rgba(0, 168, 232, .28); transition: transform .3s, box-shadow .3s; }
+.brand-mark img { display: block; width: 100%; height: 100%; }
+.brand:hover .brand-mark { transform: rotate(-4deg) scale(1.05); box-shadow: 0 10px 30px rgba(0, 168, 232, .42); }
