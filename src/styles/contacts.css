@@ -1,1 +1,75 @@
-.contact-section{background:var(--paper)}.contact-card{position:relative;padding:90px 70px;border-radius:30px;color:#fff;overflow:hidden}.contact-card::after{content:'';position:absolute;width:420px;height:420px;right:-130px;top:-170px;border:1px solid rgba(255,255,255,.15);border-radius:50%;pointer-events:none}.contact-card h2{position:relative;z-index:1;font:700 clamp(2.5rem,6vw,5.5rem)/1.02 'Manrope';letter-spacing:-.06em}.contact-details{position:relative;z-index:2;margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;background:rgba(255,255,255,.035)}.contact-details>a,.contact-details>div{min-width:0;padding:20px;display:flex;align-items:center;gap:13px;border-right:1px solid rgba(255,255,255,.1);transition:.25s}.contact-details>*:last-child{border-right:0}.contact-details>a:hover{color:#fff;background:rgba(0,168,232,.13)}.contact-icon{width:42px;height:42px;display:grid;place-items:center;flex:0 0 auto;border:1px solid rgba(101,214,255,.2);border-radius:12px;color:var(--brand-light);background:rgba(0,168,232,.1)}.contact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.contact-details a>span:last-child,.contact-details div>span:last-child{min-width:0;display:flex;flex-direction:column}.contact-details small{color:#7f8997;font-size:.6rem;text-transform:uppercase;letter-spacing:.12em}.contact-details strong{margin-top:6px;overflow:hidden;color:#e8edf3;font-size:.76rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}.social-links{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.social-links a{padding:10px 14px;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:.72rem;transition:.25s}.social-links img{width:17px;height:17px;object-fit:contain}@media(max-width:800px){.contact-details{grid-template-columns:1fr}.contact-details>a,.contact-details>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.1)}.contact-details>*:last-child{border-bottom:0}}@media(max-width:600px){.contact-card{padding:55px 24px;border-radius:20px}.contact-details{margin-top:35px}.social-links{margin-top:25px}}
+.contact-body {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+}
+
+.contact-email-row,
+.contact-info-row {
+    display: flex;
+    align-items: baseline;
+    gap: 32px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-label {
+    width: 90px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.contact-email-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.contact-email-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.copy-btn {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+}
+
+.contact-value {
+    font-size: 0.95rem;
+    color: var(--text);
+}
+
+.contact-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.social-text-link {
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+@media (max-width: 640px) {
+    .contact-email-row,
+    .contact-info-row {
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+}
+
