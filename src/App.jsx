@@ -3,14 +3,13 @@ import NavbarComponent from './components/NavbarComponent';
 import Hero from './sections/Hero';
 import TechStack from './sections/TechStack';
 import Experience from './sections/Experience';
-import Projects from './sections/Projects';
 import Contacts from './sections/Contacts';
 import Footer from './sections/Footer';
 import Loading from './components/Loading';
 import ScrollProgress from './components/ScrollProgress';
 import { supabase } from './config/supabaseClient';
 
-const emptyData = { techs: [], experiences: [], projects: [], contacts: [] };
+const emptyData = { techs: [], experiences: [], contacts: [] };
 const sections = Object.keys(emptyData);
 
 export default function App() {
@@ -32,7 +31,6 @@ export default function App() {
             const queries = [
                 supabase.from('technologies').select('*').order('tech_order'),
                 supabase.from('experiences').select('*').order('order'),
-                supabase.from('projects').select('*, project_technologies (technologies (*))').order('order', { ascending: false }),
                 supabase.from('contacts').select('*').order('order'),
             ];
 
@@ -75,7 +73,6 @@ export default function App() {
             <NavbarComponent />
             <main id="main-content">
                 <Hero resume={data.contacts[0]?.link} />
-                <Projects data={data.projects}>{sectionStatus('projects')}</Projects>
                 <Experience data={data.experiences}>{sectionStatus('experiences')}</Experience>
                 <TechStack data={data.techs}>{sectionStatus('techs')}</TechStack>
                 <Contacts data={data.contacts}>{sectionStatus('contacts')}</Contacts>

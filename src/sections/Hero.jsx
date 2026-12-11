@@ -13,8 +13,8 @@ export default function Hero({ resume }) {
                         I build web products, from the interfaces people use to the APIs that power them.
                     </p>
                     <div className="hero-actions">
-                        <a className="button button-primary" href="#projects">
-                            View my work <span aria-hidden="true">↓</span>
+                        <a className="button button-primary" href="#experience">
+                            View my experience <span aria-hidden="true">↓</span>
                         </a>
                         {resume && (
                             <a className="text-link" href={resume} target="_blank" rel="noreferrer">

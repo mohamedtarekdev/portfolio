@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import '../styles/navbar.css';
 
 const links = [
-    ['projects', 'Work'],
     ['experience', 'Experience'],
     ['tech-stack', 'Toolkit'],
 ];
