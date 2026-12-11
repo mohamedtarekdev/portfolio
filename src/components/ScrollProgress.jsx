@@ -22,10 +22,13 @@ function ScrollProgress() {
         };
 
         updateProgress();
+        const resizeObserver = new ResizeObserver(onScroll);
+        resizeObserver.observe(document.body);
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
 
         return () => {
+            resizeObserver.disconnect();
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
             if (frameId) window.cancelAnimationFrame(frameId);

@@ -1,1 +1,25 @@
-.skills-section{position:relative;background:#f4f3f7}.skills-section::before{content:'STACK';position:absolute;right:-15px;top:35px;color:rgba(11,13,18,.035);font:800 clamp(7rem,18vw,18rem) 'Manrope';letter-spacing:-.09em}.skills-grid{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.skill-card{min-height:180px;padding:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;border:1px solid rgba(18,20,27,.09);border-radius:20px;background:rgba(255,255,255,.72);box-shadow:0 8px 30px rgba(25,20,45,.03);cursor:default}.skill-card:nth-child(2n){transform:translateY(22px)}.skill-count{align-self:flex-end;color:#a1a2aa;font:600 .64rem 'Manrope'}.skill-icon{width:58px;height:58px;padding:13px;display:grid;place-items:center;border-radius:17px;background:color-mix(in srgb,var(--skill-color) 16%,white);transition:transform .4s}.skill-card:hover .skill-icon{transform:rotate(-8deg) scale(1.08)}.skill-icon img{width:34px;height:34px;object-fit:contain}.skill-card strong{font:600 .92rem 'Manrope'}@media(max-width:900px){.skills-grid{grid-template-columns:repeat(3,1fr)}.skill-card:nth-child(2n){transform:none}}@media(max-width:520px){.skills-grid{grid-template-columns:repeat(2,1fr);gap:9px}.skill-card{min-height:145px;padding:15px}}
+.skills-section {
+    border-top: 1px solid var(--line);
+    background: var(--mist);
+}
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.4rem;
+    list-style: none;
+    padding: 0;
+}
+.skills-grid li {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-height: 3.65rem;
+    padding-block: .6rem;
+    border-bottom: 1px solid #aabfba;
+    font-weight: 600;
+}
+.skills-grid img { flex: 0 0 28px; object-fit: contain; }
+
+@media (max-width: 360px) {
+    .skills-grid { grid-template-columns: 1fr; }
+}

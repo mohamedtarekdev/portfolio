@@ -1,75 +1,51 @@
-.contact-body {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border);
+.contact-section {
+    color: var(--paper);
+    background: var(--ink);
 }
 
-.contact-email-row,
-.contact-info-row {
-    display: flex;
-    align-items: baseline;
-    gap: 32px;
-    padding: 18px 0;
-    border-bottom: 1px solid var(--border);
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 5.5rem);
 }
 
-.contact-label {
-    width: 90px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    flex-shrink: 0;
+.contact-section .button-primary {
+    margin-top: 1.65rem;
+    color: var(--ink);
+    background: var(--lime);
+}
+.contact-section .button-primary:hover { background: var(--paper); }
+
+.contact-details > div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: .35rem 1rem;
+    padding-block: .8rem;
+    border-bottom: 1px solid #4e6462;
+}
+.contact-details dt { color: #b0c5bc; }
+.contact-details dd { font-weight: 600; overflow-wrap: anywhere; }
+
+.contact-details a, .social-links a {
+    text-underline-offset: .25em;
+}
+.contact-details a:hover, .social-links a:hover {
+    color: var(--lime);
+    text-decoration: underline;
 }
 
-.contact-email-actions {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.contact-email-link {
-    font-size: 0.95rem;
-    font-weight: 500;
-}
-
-.copy-btn {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    padding: 3px 8px;
-    border-radius: 4px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    transition: all 0.15s ease;
-}
-
-.copy-btn:hover {
-    color: var(--text);
-    border-color: var(--border-hover);
-}
-
-.contact-value {
-    font-size: 0.95rem;
-    color: var(--text);
-}
-
-.contact-social-links {
+.social-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: .65rem 1.5rem;
+    margin-top: 1.2rem;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
 }
+.social-links span { color: var(--lime); padding-left: .15rem; }
 
-.social-text-link {
-    font-size: 0.92rem;
-    color: var(--text);
+@media (max-width: 760px) {
+    .contact-layout { grid-template-columns: minmax(0, 1fr); }
 }
-
-@media (max-width: 640px) {
-    .contact-email-row,
-    .contact-info-row {
-        flex-direction: column;
-        gap: 6px;
-        align-items: flex-start;
-    }
-}
-

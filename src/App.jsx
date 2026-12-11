@@ -11,51 +11,76 @@ import ScrollProgress from './components/ScrollProgress';
 import { supabase } from './config/supabaseClient';
 
 const emptyData = { techs: [], experiences: [], projects: [], contacts: [] };
+const sections = Object.keys(emptyData);
 
-function App() {
+export default function App() {
     const [data, setData] = useState(emptyData);
-    const [loading, setLoading] = useState(true);
+    const [failed, setFailed] = useState([]);
+    const [pending, setPending] = useState(true);
+    const [attempt, setAttempt] = useState(0);
 
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const [techs, experiences, projects, contacts] = await Promise.all([
-                    supabase.from('technologies').select('*').order('tech_order'),
-                    supabase.from('experiences').select('*').order('order'),
-                    supabase.from('projects').select('*, project_technologies (technologies (*))').order('order', { ascending: false }),
-                    supabase.from('contacts').select('*').order('order'),
-                ]);
+        const controller = new AbortController();
 
-                setData({
-                    techs: techs.data ?? [],
-                    experiences: experiences.data ?? [],
-                    projects: projects.data ?? [],
-                    contacts: contacts.data ?? [],
-                });
-            } finally {
-                setLoading(false);
+        async function fetchData() {
+            if (!supabase) {
+                setFailed(sections);
+                setPending(false);
+                return;
             }
-        };
+
+            const queries = [
+                supabase.from('technologies').select('*').order('tech_order'),
+                supabase.from('experiences').select('*').order('order'),
+                supabase.from('projects').select('*, project_technologies (technologies (*))').order('order', { ascending: false }),
+                supabase.from('contacts').select('*').order('order'),
+            ];
+
+            const results = await Promise.allSettled(queries.map((query) => query.abortSignal(controller.signal)));
+            if (controller.signal.aborted) return;
+
+            const updated = {};
+            const errors = [];
+            results.forEach((result, index) => {
+                const section = sections[index];
+                if (result.status === 'rejected' || result.value.error) {
+                    errors.push(section);
+                } else {
+                    updated[section] = result.value.data ?? [];
+                }
+            });
+
+            setData((previous) => ({ ...previous, ...updated }));
+            setFailed(errors);
+            setPending(false);
+        }
 
         fetchData();
-    }, []);
+        return () => controller.abort();
+    }, [attempt]);
 
-    if (loading) return <Loading />;
+    function retry() {
+        setPending(true);
+        setAttempt((previous) => previous + 1);
+    }
+
+    function sectionStatus(section) {
+        return <Loading pending={pending && data[section].length === 0} failed={failed.includes(section)} onRetry={supabase && retry} />;
+    }
 
     return (
-        <div className="site-shell">
+        <div className="site-shell" id="top">
+            <a className="skip-link" href="#main-content">Skip to content</a>
             <ScrollProgress />
-            <NavbarComponent data={data.contacts} />
-            <main>
-                <Hero data={data.contacts} />
-                <TechStack data={data.techs} />
-                <Experience data={data.experiences} />
-                <Projects data={data.projects} />
-                <Contacts data={data.contacts} />
+            <NavbarComponent />
+            <main id="main-content">
+                <Hero resume={data.contacts[0]?.link} />
+                <Projects data={data.projects}>{sectionStatus('projects')}</Projects>
+                <Experience data={data.experiences}>{sectionStatus('experiences')}</Experience>
+                <TechStack data={data.techs}>{sectionStatus('techs')}</TechStack>
+                <Contacts data={data.contacts}>{sectionStatus('contacts')}</Contacts>
             </main>
             <Footer />
         </div>
     );
 }
-
-export default App;

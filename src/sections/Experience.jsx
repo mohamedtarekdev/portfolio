@@ -1,4 +1,24 @@
-import { motion } from 'motion/react';
 import '../styles/experience.css';
-const Experience = ({ data = [] }) => <section id="experience" className="section experience-section"><div className="container experience-layout"><motion.div className="section-heading sticky-heading" initial={{opacity:0,x:-35}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{duration:.7}}><span>02 / Journey</span><h2>Experience shaped by curiosity.</h2><p>Building, learning, and improving with every challenge.</p></motion.div><div className="timeline">{data.map((item,index) => <motion.article className="timeline-item" key={item.id} initial={{opacity:0,x:45}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.45}} transition={{duration:.65,delay:index*.08}}><div className="timeline-index">{String(index+1).padStart(2,'0')}</div><div><div className="timeline-top"><h3>{item.title}</h3><time>{item.date}</time></div><p className="company" style={{color:`#${item.color}`}}>{item.company}</p><p>{item.description}</p></div></motion.article>)}</div></div></section>;
-export default Experience;
+
+export default function Experience({ data, children }) {
+    return (
+        <section id="experience" className="section experience-section" aria-labelledby="experience-title">
+            <div className="container experience-layout">
+                <h2 id="experience-title">Experience</h2>
+                <div>
+                    {children}
+                    <ol className="timeline">
+                        {data.map((item) => (
+                            <li className="timeline-item" key={item.id}>
+                                <p className="timeline-date">{item.date}</p>
+                                <h3>{item.company}</h3>
+                                <p className="timeline-role">{item.title}</p>
+                                <p className="timeline-description">{item.description}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </div>
+        </section>
+    );
+}

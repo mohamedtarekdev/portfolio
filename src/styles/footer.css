@@ -1,1 +1,14 @@
-.footer{padding:24px 0 34px;background:var(--paper);color:#777d83;font-size:.76rem}.footer .container{display:flex;justify-content:space-between;gap:20px}.footer a{color:var(--ink);font-weight:600}@media(max-width:600px){.footer .container{flex-direction:column;text-align:center}.footer .container span:nth-child(2){display:none}}
+.footer {
+    padding-block: 1.25rem;
+    border-top: 1px solid #4e6462;
+    color: var(--paper);
+    background: var(--ink);
+    font-size: .9rem;
+}
+.footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .75rem 1.5rem;
+}
+.footer .text-link span { color: var(--lime); }

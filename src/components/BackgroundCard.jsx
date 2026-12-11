@@ -1,6 +1,48 @@
-import { motion } from 'motion/react';
-function BackgroundCard({ item, index }) {
-    const techs = item.project_technologies ?? [];
-    return <motion.article className="project-card" initial={{opacity:0,y:60}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.2}} transition={{duration:.7,delay:(index%2)*.12}} whileHover={{y:-8}}><div className="project-number">PROJECT / {String(index + 1).padStart(2, '0')}</div><div className="project-content"><div className="project-status"><i className={item.completed ? 'complete' : ''} />{item.completed ? 'Completed' : 'In progress'}</div><h3>{item.title}</h3><p>{item.description}</p><div className="project-techs">{techs.slice(0, 5).map(({ technologies: tech }) => tech && <span key={tech.id}><img src={tech.tech_icon} alt="" />{tech.tech_name}</span>)}</div></div><div className="project-links">{item.github_link && <a href={item.github_link} target="_blank" rel="noreferrer">View code ↗</a>}{item.demo_link && <a href={item.demo_link} target="_blank" rel="noreferrer">Live preview ↗</a>}</div></motion.article>;
+function TabarkArtwork() {
+    return (
+        <div className="tabark-artwork" aria-hidden="true">
+            <div className="tabark-structure">
+                <span /><span /><span /><span /><span />
+            </div>
+            <span className="tabark-wordmark">Tabark<br />Trading</span>
+        </div>
+    );
 }
-export default BackgroundCard;
+
+export default function BackgroundCard({ item, featured = false }) {
+    const techs = (item.project_technologies ?? []).flatMap(({ technologies }) => technologies ? [technologies] : []);
+    const hasArtwork = featured && item.title === 'Tabark Trading';
+
+    return (
+        <article className={hasArtwork ? 'project-card project-feature' : 'project-card'}>
+            {hasArtwork && <TabarkArtwork />}
+            <div className="project-content">
+                <p className="project-status">
+                    <span className={item.completed ? 'complete' : undefined} aria-hidden="true" />
+                    {item.completed ? 'Completed' : 'In progress'}
+                </p>
+                <h3>{item.title}</h3>
+                <p className="project-description">{item.description}</p>
+                {techs.length > 0 && (
+                    <ul className="project-techs" aria-label="Technologies">
+                        {techs.slice(0, 5).map((tech) => <li key={tech.id}>{tech.tech_name}</li>)}
+                    </ul>
+                )}
+                {(item.github_link || item.demo_link) && (
+                    <div className="project-links">
+                        {item.demo_link && (
+                            <a className="text-link" href={item.demo_link} target="_blank" rel="noreferrer">
+                                Live site <span aria-hidden="true">↗</span>
+                            </a>
+                        )}
+                        {item.github_link && (
+                            <a className="text-link" href={item.github_link} target="_blank" rel="noreferrer">
+                                Source code <span aria-hidden="true">↗</span>
+                            </a>
+                        )}
+                    </div>
+                )}
+            </div>
+        </article>
+    );
+}

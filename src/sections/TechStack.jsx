@@ -1,4 +1,22 @@
-import { motion } from 'motion/react';
 import '../styles/tech-stack.css';
-const TechStack = ({ data = [] }) => <section id="tech-stack" className="section skills-section"><div className="container"><motion.div className="section-heading" initial={{opacity:0,y:40}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.4}} transition={{duration:.7}}><span>01 / Capabilities</span><h2>My creative<br/>development toolkit.</h2><p>Technology is the medium. Useful, memorable digital products are the outcome.</p></motion.div><div className="skills-grid">{data.map((item,index) => <motion.div className="skill-card" key={item.id} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.3}} transition={{duration:.5,delay:(index%5)*.07}} whileHover={{y:-8,scale:1.02}}><span className="skill-count">{String(index+1).padStart(2,'0')}</span><div className="skill-icon" style={{ '--skill-color': `#${item.tech_color}` }}><img src={item.tech_icon} alt="" /></div><strong>{item.tech_name}</strong></motion.div>)}</div></div></section>;
-export default TechStack;
+
+export default function TechStack({ data, children }) {
+    return (
+        <section id="tech-stack" className="section skills-section" aria-labelledby="skills-title">
+            <div className="container skills-layout">
+                <h2 id="skills-title">Toolkit</h2>
+                <div>
+                    {children}
+                    <ul className="skills-grid">
+                        {data.map((item) => (
+                            <li key={item.id}>
+                                {item.tech_icon && <img src={item.tech_icon} alt="" width="28" height="28" loading="lazy" />}
+                                <span>{item.tech_name}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+        </section>
+    );
+}

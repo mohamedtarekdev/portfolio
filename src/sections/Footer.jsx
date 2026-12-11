@@ -1,3 +1,12 @@
 import '../styles/footer.css';
-const Footer = () => <footer className="footer"><div className="container"><span>© {new Date().getFullYear()} Mohamed Tarek</span><span>Designed & built with intention.</span><a href="#top">Back to top ↑</a></div></footer>;
-export default Footer;
+
+export default function Footer() {
+    return (
+        <footer className="footer">
+            <div className="container">
+                <span>© {new Date().getFullYear()} Mohamed Tarek</span>
+                <a className="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+            </div>
+        </footer>
+    );
+}
