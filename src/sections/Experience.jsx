@@ -10,10 +10,14 @@ export default function Experience({ data, children }) {
                     <ol className="timeline">
                         {data.map((item) => (
                             <li className="timeline-item" key={item.id}>
-                                <p className="timeline-date">{item.date}</p>
-                                <h3>{item.company}</h3>
-                                <p className="timeline-role">{item.title}</p>
-                                <p className="timeline-description">{item.description}</p>
+                                <article className="timeline-card">
+                                    <div className="timeline-card-header">
+                                        <h3>{item.company}</h3>
+                                        {item.date && <p className="timeline-date">{item.date}</p>}
+                                    </div>
+                                    {item.title && <p className="timeline-role">{item.title}</p>}
+                                    {item.description && <p className="timeline-description">{item.description}</p>}
+                                </article>
                             </li>
                         ))}
                     </ol>
