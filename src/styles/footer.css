@@ -11,4 +11,4 @@
     justify-content: space-between;
     gap: .75rem 1.5rem;
 }
-.footer .text-link span { color: var(--lime); }
+.footer .text-link span { color: var(--brand); }

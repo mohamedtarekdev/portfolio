@@ -35,7 +35,7 @@
     font: 700 1.25rem/1 var(--display);
     letter-spacing: -.09em;
 }
-.brand-mark span { color: var(--lime); }
+.brand-mark span { color: var(--brand); }
 
 .nav-links {
     display: flex;
@@ -83,7 +83,7 @@
     transition: background-color .2s;
 }
 
-.nav-contact:hover, .menu-toggle:hover { background: var(--lime); }
+.nav-contact:hover, .menu-toggle:hover { background: var(--brand-tint); }
 .menu-toggle { display: none; cursor: pointer; }
 
 @media (max-width: 700px) {

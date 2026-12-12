@@ -12,10 +12,8 @@
 
 .contact-section .button-primary {
     margin-top: 1.65rem;
-    color: var(--ink);
-    background: var(--lime);
 }
-.contact-section .button-primary:hover { background: var(--paper); }
+.contact-section .button-primary:focus-visible { outline-color: var(--brand-tint); }
 
 .contact-details > div {
     display: grid;
@@ -31,7 +29,7 @@
     text-underline-offset: .25em;
 }
 .contact-details a:hover, .social-links a:hover {
-    color: var(--lime);
+    color: var(--brand-tint);
     text-decoration: underline;
 }
 
@@ -44,7 +42,7 @@
     list-style: none;
     font-weight: 600;
 }
-.social-links span { color: var(--lime); padding-left: .15rem; }
+.social-links span { color: var(--brand); padding-left: .15rem; }
 
 @media (max-width: 760px) {
     .contact-layout { grid-template-columns: minmax(0, 1fr); }

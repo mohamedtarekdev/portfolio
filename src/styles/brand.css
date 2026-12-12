@@ -4,7 +4,7 @@
     inset: 0 0 auto;
     height: 3px;
     pointer-events: none;
-    background: #5a8d7e;
+    background: var(--brand);
     transform: scaleX(0);
     transform-origin: left center;
 }

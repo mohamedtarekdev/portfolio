@@ -4,9 +4,10 @@
     --paper: #f4f5ed;
     --ink: #162829;
     --muted: #4b6060;
-    --forest: #203e42;
-    --mist: #cfe3df;
-    --lime: #e5f28d;
+    --portrait-surface: #203b4b;
+    --mist: #e5f1f5;
+    --brand: #00a8e8;
+    --brand-tint: #c9edfb;
     --line: #ccd3c9;
     --display: 'Space Grotesk', sans-serif;
     --body: 'Instrument Sans', sans-serif;
@@ -26,7 +27,7 @@ img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-::selection { color: var(--ink); background: var(--lime); }
+::selection { color: var(--ink); background: var(--brand-tint); }
 
 .container {
     width: min(1280px, calc(100% - var(--gutter) * 2));
@@ -56,8 +57,8 @@ button { font: inherit; color: inherit; }
     transition: background-color .2s, color .2s, border-color .2s;
 }
 
-.button-primary { color: var(--lime); background: var(--ink); }
-.button-primary:hover { color: var(--ink); background: var(--lime); border-color: var(--ink); }
+.button-primary { color: var(--ink); background: var(--brand); }
+.button-primary:hover { background: var(--brand-tint); border-color: var(--ink); }
 
 .text-link {
     display: inline-flex;

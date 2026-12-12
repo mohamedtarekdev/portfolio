@@ -22,7 +22,7 @@
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #628b80;
+    background: var(--brand);
 }
 .timeline-item + .timeline-item::before { top: 2.35rem; }
 

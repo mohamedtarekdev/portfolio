@@ -52,7 +52,7 @@
     aspect-ratio: 1.2;
     overflow: hidden;
     border-radius: .6rem 5.5rem .6rem .6rem;
-    background: var(--forest);
+    background: var(--portrait-surface);
     animation: open-portrait .85s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -64,7 +64,7 @@
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--mist);
-    box-shadow: 0 0 0 1px #cfe3df, 0 0 0 23px #203e42, 0 0 0 24px #72928f;
+    box-shadow: 0 0 0 23px var(--portrait-surface), 0 0 0 24px #63879a;
     animation: settle-disc 1.15s cubic-bezier(.22, 1, .36, 1) both;
 }
 
@@ -106,8 +106,8 @@
     animation: show-pocket .45s .4s both;
 }
 
-.pocket-link:hover { background: var(--lime); }
-.pocket-link:focus-visible { outline-color: var(--lime); }
+.pocket-link:hover { background: var(--brand-tint); }
+.pocket-link:focus-visible { outline-color: var(--brand-tint); }
 .pocket-link img { border-radius: .25rem; object-fit: contain; }
 
 @keyframes open-portrait {
