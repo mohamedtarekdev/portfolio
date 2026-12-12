@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import character from '../assets/images/mohamed-character.webp';
 
 const sparks = [
@@ -6,14 +6,27 @@ const sparks = [
     [30, -27, '✦'], [39, -9, '+'], [35, 11, '·'], [22, 18, '✧'],
     [-22, 17, '+'], [-33, 9, '✦'],
 ];
+const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 
 export default function HeroScene() {
     const [play, setPlay] = useState(0);
     const [paused, setPaused] = useState(false);
     const [boosting, setBoosting] = useState(false);
+    const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia(reducedMotionQuery).matches);
+
+    useEffect(() => {
+        const motionPreference = window.matchMedia(reducedMotionQuery);
+        function updateMotionPreference(event) {
+            setReducedMotion(event.matches);
+            if (event.matches) setBoosting(false);
+        }
+
+        motionPreference.addEventListener('change', updateMotionPreference);
+        return () => motionPreference.removeEventListener('change', updateMotionPreference);
+    }, []);
 
     function followPointer(event) {
-        if (paused || event.pointerType !== 'mouse') return;
+        if (paused || reducedMotion || event.pointerType !== 'mouse') return;
 
         const scene = event.currentTarget;
         const { left, top, width, height } = scene.getBoundingClientRect();
@@ -32,6 +45,11 @@ export default function HeroScene() {
         setPlay((previous) => previous + 1);
     }
 
+    function toggleMotion() {
+        setBoosting(false);
+        setPaused((previous) => !previous);
+    }
+
     return (
         <div className="hero-scene" data-paused={paused} data-boosting={boosting} onPointerMove={followPointer} onPointerLeave={resetPointer}>
             <div className="scene-art" key={play}>
@@ -46,7 +64,13 @@ export default function HeroScene() {
                         <div className="scene-code-line">&#125;;</div>
                     </div>
                 </div>
-                <div className="scene-character">
+                <button
+                    type="button"
+                    className="scene-character"
+                    aria-label="Animate Mohamed’s illustration"
+                    disabled={reducedMotion}
+                    onClick={() => setBoosting(true)}
+                >
                     <img
                         className="scene-avatar"
                         src={character}
@@ -55,7 +79,7 @@ export default function HeroScene() {
                         height="880"
                         fetchPriority="high"
                     />
-                </div>
+                </button>
                 <div className="scene-brackets scene-prop" aria-hidden="true">
                     <span>&lt;/&gt;</span>
                 </div>
@@ -74,10 +98,7 @@ export default function HeroScene() {
                 )}
             </div>
             <div className="scene-controls">
-                <button type="button" className="scene-boost" onClick={() => setBoosting(true)}>
-                    <span aria-hidden="true">✦</span> Boost
-                </button>
-                <button type="button" onClick={() => setPaused((previous) => !previous)}>
+                <button type="button" onClick={toggleMotion}>
                     {paused ? 'Resume motion' : 'Pause motion'}
                 </button>
                 <button type="button" onClick={replay} aria-label="Replay hero animation">

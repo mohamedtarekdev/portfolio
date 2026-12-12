@@ -177,9 +177,18 @@
     height: auto;
     bottom: 7%;
     left: 13%;
+    padding: 0;
+    border: 0;
+    border-radius: .75rem;
+    background: transparent;
+    pointer-events: auto;
+    cursor: pointer;
     animation: character-arrive .82s cubic-bezier(.2, .75, .3, 1) both, var(--character-boost, none);
     user-select: none;
 }
+
+.scene-character:disabled { pointer-events: none; }
+.scene-character:focus-visible { outline-color: var(--scene-ink); }
 
 .scene-avatar {
     width: 100%;
@@ -365,8 +374,6 @@
 
 .scene-controls span { font-size: 1.3rem; }
 .scene-controls button:hover { background: #fff; }
-.scene-controls .scene-boost { display: inline-flex; align-items: center; gap: .35rem; background: var(--brand); }
-.scene-controls .scene-boost:hover { background: var(--brand-tint); }
 
 .hero-scene[data-boosting="true"] .scene-art {
     --character-boost: scene-jump .9s cubic-bezier(.22, .75, .32, 1);
