@@ -1,68 +1,126 @@
 .contact-section {
     color: var(--paper);
-    background: radial-gradient(ellipse at 5% 100%, #17485f, transparent 55%), var(--ink);
+    background:
+        radial-gradient(ellipse at 22% 0%, #1a3d4c, transparent 68%),
+        var(--ink);
 }
 
 .contact-layout {
     display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    align-items: start;
-    gap: clamp(2rem, 5vw, 5.5rem);
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 6.5rem);
 }
 
-.contact-section .button-primary {
-    margin-top: 1.65rem;
+.contact-email {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: clamp(1.35rem, 3vw, 2rem);
 }
-.contact-section .button-primary:focus-visible { outline-color: var(--brand-tint); }
-.contact-section .button-primary span {
-    transition: transform .2s;
+
+.contact-address, .contact-copy {
+    min-height: 3rem;
+    border: 1px solid #537582;
+    border-radius: .55rem;
+    font-weight: 700;
+    transition: border-color .2s, background-color .2s;
 }
-.contact-section .button-primary:hover span,
-.contact-section .button-primary:focus-visible span {
-    transform: translate(3px, -3px);
+
+.contact-address {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    max-width: 100%;
+    padding: .38rem .38rem .38rem .85rem;
+    color: var(--paper);
+    background: #244957;
+    font-size: clamp(.95rem, 1.6vw, 1.2rem);
 }
+
+.contact-address > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+
+.contact-arrow {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 2rem;
+    border-radius: .33rem;
+    color: var(--ink);
+    background: var(--brand);
+    transition: transform .22s cubic-bezier(.2, .75, .3, 1);
+}
+
+.contact-copy {
+    padding: .55rem .8rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.contact-address:hover, .contact-copy:hover {
+    border-color: var(--brand);
+    background: #2b5362;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact-address:is(:hover, :focus-visible) .contact-arrow { transform: translate(2px, -2px); }
+}
+
+.contact-feedback {
+    flex-basis: 100%;
+    min-height: 1.3em;
+    color: var(--brand-tint);
+    font-size: .88rem;
+}
+
+.contact-channels {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 1.7rem);
+    border: 1px solid #42636a;
+    border-radius: .9rem;
+    background: #ffffff06;
+}
+
+.contact-channels:has(> .contact-details:empty):not(:has(> .social-links, > .section-message)) { display: none; }
 
 .contact-details > div {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1fr);
-    gap: .35rem 1rem;
-    padding-block: .8rem;
-    border-bottom: 1px solid #4e6462;
+    grid-template-columns: minmax(4rem, .4fr) minmax(0, 1fr);
+    gap: .35rem .85rem;
+    align-items: baseline;
+    padding-block: .65rem;
 }
-.contact-details dt { color: #b0c5bc; }
-.contact-details dd { font-weight: 600; overflow-wrap: anywhere; }
 
-.contact-details a, .social-links a {
-    text-underline-offset: .25em;
-}
-.contact-details a:hover, .social-links a:hover {
-    color: var(--brand-tint);
-    text-decoration: underline;
-}
+.contact-details > div:first-child { padding-top: 0; }
+.contact-details > div + div { border-top: 1px solid #42636a; }
+.contact-details dt { color: #b9cfd4; }
+.contact-details dd { font-weight: 600; overflow-wrap: anywhere; }
+.contact-details a:hover { color: var(--brand-tint); text-decoration: underline; text-underline-offset: .25em; }
 
 .social-links {
     display: flex;
     flex-wrap: wrap;
-    gap: .65rem 1.5rem;
-    margin-top: 1.2rem;
+    gap: .55rem;
     padding: 0;
     list-style: none;
-    font-weight: 600;
 }
+.contact-details:not(:empty) + .social-links { margin-top: .65rem; }
 .social-links a {
     display: inline-flex;
-    gap: .4rem;
+    align-items: center;
+    gap: .45rem;
     padding: .45rem .65rem;
-    border: 1px solid #53727e;
+    min-height: 2.5rem;
+    border: 1px solid #537582;
     border-radius: .45rem;
+    font-weight: 600;
     transition: background-color .2s, border-color .2s;
 }
-.social-links a:is(:hover, :focus-visible) {
-    border-color: var(--brand);
-    background: #214452;
-}
+.social-links a:hover { border-color: var(--brand); background: #244957; }
 .social-links span { color: var(--brand); }
 
 @media (max-width: 760px) {
-    .contact-layout { grid-template-columns: minmax(0, 1fr); }
+    .contact-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
 }
