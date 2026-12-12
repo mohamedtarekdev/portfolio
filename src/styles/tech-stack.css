@@ -18,7 +18,11 @@
     border-bottom: 1px solid #aabfba;
     font-weight: 600;
 }
-.skills-grid img { flex: 0 0 28px; object-fit: contain; }
+.skills-grid img {
+    flex: 0 0 28px;
+    object-fit: contain;
+    filter: brightness(0) opacity(.8);
+}
 
 @media (max-width: 360px) {
     .skills-grid { grid-template-columns: 1fr; }
