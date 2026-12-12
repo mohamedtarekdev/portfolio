@@ -34,7 +34,6 @@ export default function HeroScene() {
 
     return (
         <div className="hero-scene" data-paused={paused} data-boosting={boosting} onPointerMove={followPointer} onPointerLeave={resetPointer}>
-            <div className="scene-floor" aria-hidden="true" />
             <div className="scene-art" key={play}>
                 <div className="scene-ripple" aria-hidden="true" />
                 <div className="scene-spark scene-spark-top" aria-hidden="true" />

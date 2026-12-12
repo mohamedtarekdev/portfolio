@@ -4,6 +4,7 @@ import "../styles/hero.css";
 export default function Hero({ resume }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
+      <div className="scene-floor" aria-hidden="true" />
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="hero-role">
