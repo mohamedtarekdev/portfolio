@@ -2,7 +2,7 @@
     position: relative;
     isolation: isolate;
     overflow: clip;
-    padding-block: clamp(2.5rem, 5vw, 4.75rem) clamp(3rem, 5.5vw, 5.5rem);
+    padding-block: clamp(1.25rem, 2.25vw, 2.25rem) clamp(3rem, 5.5vw, 5.5rem);
     border-bottom: 1px solid var(--line);
     background: radial-gradient(ellipse at 77% 54%, #d9eff7, transparent 60%), var(--paper);
 }
