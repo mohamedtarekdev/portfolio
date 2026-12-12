@@ -23,8 +23,16 @@
     height: 9px;
     border-radius: 50%;
     background: var(--brand);
+    transition: box-shadow .25s, scale .25s;
 }
 .timeline-item + .timeline-item::before { top: 2.35rem; }
+
+@media (hover: hover) {
+    .timeline-item:hover::before {
+        scale: 1.2;
+        box-shadow: 0 0 0 .32rem var(--brand-tint);
+    }
+}
 
 .timeline-date { color: var(--muted); font-size: .86rem; font-weight: 600; }
 .timeline h3 {

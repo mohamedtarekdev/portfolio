@@ -1,6 +1,6 @@
 .contact-section {
     color: var(--paper);
-    background: var(--ink);
+    background: radial-gradient(ellipse at 5% 100%, #17485f, transparent 55%), var(--ink);
 }
 
 .contact-layout {
@@ -14,6 +14,13 @@
     margin-top: 1.65rem;
 }
 .contact-section .button-primary:focus-visible { outline-color: var(--brand-tint); }
+.contact-section .button-primary span {
+    transition: transform .2s;
+}
+.contact-section .button-primary:hover span,
+.contact-section .button-primary:focus-visible span {
+    transform: translate(3px, -3px);
+}
 
 .contact-details > div {
     display: grid;
@@ -42,7 +49,19 @@
     list-style: none;
     font-weight: 600;
 }
-.social-links span { color: var(--brand); padding-left: .15rem; }
+.social-links a {
+    display: inline-flex;
+    gap: .4rem;
+    padding: .45rem .65rem;
+    border: 1px solid #53727e;
+    border-radius: .45rem;
+    transition: background-color .2s, border-color .2s;
+}
+.social-links a:is(:hover, :focus-visible) {
+    border-color: var(--brand);
+    background: #214452;
+}
+.social-links span { color: var(--brand); }
 
 @media (max-width: 760px) {
     .contact-layout { grid-template-columns: minmax(0, 1fr); }

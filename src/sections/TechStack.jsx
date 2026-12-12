@@ -10,7 +10,11 @@ export default function TechStack({ data, children }) {
                     <ul className="skills-grid">
                         {data.map((item) => (
                             <li key={item.id}>
-                                {item.tech_icon && <img src={item.tech_icon} alt="" width="28" height="28" loading="lazy" />}
+                                {item.tech_icon && (
+                                    <span className="skill-icon">
+                                        <img src={item.tech_icon} alt="" width="24" height="24" loading="lazy" />
+                                    </span>
+                                )}
                                 <span>{item.tech_name}</span>
                             </li>
                         ))}

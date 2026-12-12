@@ -4,7 +4,6 @@
     --paper: #f4f5ed;
     --ink: #162829;
     --muted: #4b6060;
-    --portrait-surface: #203b4b;
     --mist: #e5f1f5;
     --brand: #00a8e8;
     --brand-tint: #c9edfb;
@@ -95,6 +94,21 @@ button { font: inherit; color: inherit; }
     background: transparent;
     text-decoration: underline;
     cursor: pointer;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .timeline-item, .skills-grid li {
+            animation: content-arrive linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 80%;
+        }
+
+        @keyframes content-arrive {
+            from { translate: 0 1rem; }
+            to { translate: none; }
+        }
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {

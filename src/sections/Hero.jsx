@@ -1,4 +1,4 @@
-import portrait from "../assets/images/personal-image.webp";
+import HeroScene from "../components/HeroScene";
 import "../styles/hero.css";
 
 export default function Hero({ resume }) {
@@ -6,15 +6,15 @@ export default function Hero({ resume }) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <p className="hero-role">Software Engineer</p>
+          <p className="hero-role">Software Engineer <span /> Frontend-focused</p>
           <h1 id="hero-title">
             Mohamed
             <br />
             Tarek
           </h1>
           <p className="hero-lead">
-            I build web products, from the interfaces people use to the APIs
-            that power them.
+            I build responsive websites and apps, from the details you interact
+            with to the APIs behind them.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#experience">
@@ -32,18 +32,7 @@ export default function Hero({ resume }) {
             )}
           </div>
         </div>
-        <div className="hero-visual">
-          <div className="portrait-frame">
-            <div className="portrait-disc" aria-hidden="true" />
-            <div className="portrait-grid" aria-hidden="true" />
-            <img
-              className="portrait"
-              src={portrait}
-              alt="Mohamed Tarek"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
+        <HeroScene />
       </div>
     </section>
   );

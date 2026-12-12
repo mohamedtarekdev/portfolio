@@ -5,23 +5,57 @@
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 1.4rem;
+    gap: .7rem;
     list-style: none;
     padding: 0;
 }
 .skills-grid li {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: .75rem;
-    min-height: 3.65rem;
-    padding-block: .6rem;
-    border-bottom: 1px solid #aabfba;
+    min-height: 4.5rem;
+    padding: .65rem .8rem;
+    border: 1px solid #c1dce7;
+    border-radius: .8rem;
+    background: #f4fbfd;
     font-weight: 600;
+    transition: border-color .25s, background-color .25s;
 }
-.skills-grid img {
-    flex: 0 0 28px;
+.skills-grid li::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    bottom: -40%;
+    left: -40%;
+    width: 28%;
+    pointer-events: none;
+    transform: skewX(-24deg);
+    background: linear-gradient(90deg, transparent, #00a8e826, transparent);
+}
+.skill-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.35rem;
+    height: 2.35rem;
+    border-radius: .55rem;
+    background: #d6edf6;
+    transition: transform .28s cubic-bezier(.2, .75, .3, 1), background-color .25s;
+}
+.skill-icon img {
     object-fit: contain;
     filter: brightness(0) opacity(.8);
+}
+
+@media (hover: hover) {
+    .skills-grid li:hover { border-color: #4fa9ce; background: #fff; }
+    .skills-grid li:hover .skill-icon { transform: translateY(-3px) rotate(-7deg); background: var(--brand-tint); }
+    .skills-grid li:hover::after { animation: skill-shine .65s cubic-bezier(.22, .65, .3, 1) both; }
+}
+
+@keyframes skill-shine {
+    to { left: 112%; }
 }
 
 @media (max-width: 360px) {
