@@ -1,12 +1,8 @@
-.experience-layout, .skills-layout {
+.experience-layout {
     display: grid;
-    grid-template-columns: minmax(17rem, .85fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
     align-items: start;
     gap: clamp(2rem, 5vw, 5.5rem);
-}
-
-.experience-layout {
-    grid-template-columns: minmax(14rem, .7fr) minmax(0, 1.3fr);
 }
 
 .timeline {
@@ -142,5 +138,5 @@
 }
 
 @media (max-width: 760px) {
-    .experience-layout, .skills-layout { grid-template-columns: minmax(0, 1fr); }
+    .experience-layout { grid-template-columns: minmax(0, 1fr); }
 }
