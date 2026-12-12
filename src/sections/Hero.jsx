@@ -9,7 +9,7 @@ export default function Hero({ resume }) {
         <div className="hero-copy">
           <p className="hero-role">
             Software Engineer
-            {/* <span className="hero-focus">Frontend-focused</span> */}
+            <span className="hero-focus">Full-Stack Web Developer</span>
           </p>
           <h1 id="hero-title">
             <span className="hero-name-line">
