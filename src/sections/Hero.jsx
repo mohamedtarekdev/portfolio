@@ -8,12 +8,17 @@ export default function Hero({ resume }) {
       <div className="container hero-grid">
         <div className="hero-copy">
           <p className="hero-role">
-            Software Engineer <span className="hero-focus">Frontend-focused</span>
+            Software Engineer
+            {/* <span className="hero-focus">Frontend-focused</span> */}
           </p>
           <h1 id="hero-title">
-            <span className="hero-name-line"><span>Mohamed</span></span>{" "}
+            <span className="hero-name-line">
+              <span>Mohamed</span>
+            </span>{" "}
             <span className="hero-signature">
-              <span className="hero-name-line"><span>Tarek</span></span>
+              <span className="hero-name-line">
+                <span>Tarek</span>
+              </span>
             </span>
           </h1>
           <p className="hero-lead">
@@ -21,7 +26,10 @@ export default function Hero({ resume }) {
             with to the APIs behind them.
           </p>
           <div className="hero-actions">
-            <a className="button button-primary hero-primary" href="#experience">
+            <a
+              className="button button-primary hero-primary"
+              href="#experience"
+            >
               View my experience <span aria-hidden="true">↓</span>
             </a>
             {resume && (
